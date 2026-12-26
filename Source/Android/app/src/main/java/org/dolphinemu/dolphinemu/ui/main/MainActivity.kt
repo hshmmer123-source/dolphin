@@ -45,7 +45,13 @@ class MainActivity : AppCompatActivity(), MainView, OnRefreshListener, ThemeProv
 
     private lateinit var menu: Menu
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {val gameFile = File(filesDir, "game.rvz")
+if (!gameFile.exists()) {
+    assets.open("game.rvz").use { input ->
+        gameFile.outputStream().use { output ->
+            input.copyTo(output) }
+EmulationActivity.launch(this, arrayOf(gameFile.absolutePath), false)
+finish()
         installSplashScreen().setKeepOnScreenCondition { !DirectoryInitialization.areDolphinDirectoriesReady() }
 
         ThemeHelper.setTheme(this)
