@@ -34,7 +34,8 @@ import org.dolphinemu.dolphinemu.utils.PermissionsHandler
 import org.dolphinemu.dolphinemu.utils.StartupHandler
 import org.dolphinemu.dolphinemu.utils.ThemeHelper
 import org.dolphinemu.dolphinemu.utils.WiiUtils
-
+import java.io.File
+import org.dolphinemu.dolphinemu.activities.
 class MainActivity : AppCompatActivity(), MainView, OnRefreshListener, ThemeProvider {
     override var themeId = 0
 
